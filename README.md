@@ -1,6 +1,6 @@
 # Firefox Tab Bridge
 
-Let OpenCode or another local MCP client use a tab in the Firefox window you
+Let your AI agent use a tab in the Firefox window you
 already have open. Share it with a click and keep the same page, profile, and
 login. No second browser or desktop automation server is needed.
 
@@ -9,30 +9,126 @@ login. No second browser or desktop automation server is needed.
 Requirements: Firefox 128+, Node.js 22+, and macOS or Linux. The end-to-end
 workflow has been tested on macOS. The add-on is currently unsigned.
 
-Clone or download this repository. From the project directory:
+Clone the repository and register the Firefox native host:
 
 ```sh
+git clone https://github.com/omarhassanelesawy/firefox-tab-bridge.git
+cd firefox-tab-bridge
 npm ci
 node setup.mjs
 ```
 
-1. For OpenCode, run the `opencode mcp add` command printed by setup. For another
-   client, configure a local MCP server over stdio with the same Node executable
-   and absolute `mcp.mjs` path shown in that command. Keep the checkout in place
-   after setup so Firefox and the MCP client can find it.
-2. In your existing Firefox window, open `about:debugging#/runtime/this-firefox`,
-   select **Load Temporary Add-on**, and choose `extension/manifest.json` from
-   the checkout. Firefox removes temporary add-ons when it quits; reload this
-   one after restarting Firefox.
+In your existing Firefox window, open `about:debugging#/runtime/this-firefox`,
+select **Load Temporary Add-on**, and choose `extension/manifest.json` from the
+checkout. Firefox removes temporary add-ons when it quits; reload this one
+after restarting Firefox. Keep the checkout in place after setup.
+
+## Connect your AI agent
+
+- [GitHub Copilot CLI](#github-copilot-cli)
+- [GitHub Copilot in VS Code](#github-copilot-in-vs-code)
+- [OpenAI Codex](#openai-codex)
+- [Claude Code](#claude-code)
+- [OpenCode](#opencode)
+- [Gemini CLI](#gemini-cli)
+- [Cursor](#cursor)
+
+The agent must run the MCP server on the same machine and under the same user
+account as Firefox. This bridge uses local stdio; cloud-hosted agents cannot use
+it directly.
+
+For the CLI examples below, set these variables in the same terminal, from the
+checkout directory:
+
+```sh
+NODE_BIN="$(node -p 'process.execPath')"
+BRIDGE_MCP="$(pwd -P)/mcp.mjs"
+```
+
+For GUI setup, use the corresponding absolute paths printed in the final line
+of `node setup.mjs`.
+
+### GitHub Copilot CLI
+
+```sh
+copilot mcp add firefox-tab-bridge -- "$NODE_BIN" "$BRIDGE_MCP"
+copilot mcp list
+```
+
+### GitHub Copilot in VS Code
+
+1. In a local VS Code window, open the Command Palette and run **MCP: Add Server**.
+2. Choose **Command (stdio)**. Enter the absolute path to Node followed by the
+   absolute path to `mcp.mjs`, quoting each path:
+   `"/absolute/path/to/node" "/absolute/path/to/firefox-tab-bridge/mcp.mjs"`.
+3. Set the server ID to `firefox-tab-bridge` and choose the user-level
+   configuration. Open Copilot Chat and select **Agent** mode. If prompted,
+   review and trust the server to enable its tools.
+
+### OpenAI Codex
+
+```sh
+codex mcp add firefox-tab-bridge -- "$NODE_BIN" "$BRIDGE_MCP"
+codex mcp list
+```
+
+This also configures the Codex IDE extension when it uses the same local Codex
+configuration.
+
+### Claude Code
+
+```sh
+claude mcp add --transport stdio --scope user firefox-tab-bridge -- "$NODE_BIN" "$BRIDGE_MCP"
+claude mcp list
+```
+
+### OpenCode
+
+Run the command printed by `node setup.mjs`, or use:
+
+```sh
+opencode mcp add firefox-tab-bridge --global -- "$NODE_BIN" "$BRIDGE_MCP"
+opencode mcp list
+```
+
+### Gemini CLI
+
+```sh
+gemini mcp add --scope user --transport stdio firefox-tab-bridge "$NODE_BIN" "$BRIDGE_MCP"
+gemini mcp list
+```
+
+### Cursor
+
+Create or edit `~/.cursor/mcp.json`. Replace both example paths with your
+absolute paths. If `mcpServers` already exists, add the `firefox-tab-bridge`
+entry to it.
+
+```json
+{
+  "mcpServers": {
+    "firefox-tab-bridge": {
+      "command": "/absolute/path/to/node",
+      "args": ["/absolute/path/to/firefox-tab-bridge/mcp.mjs"]
+    }
+  }
+}
+```
+
+For another local MCP client, use the `stdio` transport, the absolute Node path
+as the command, and the absolute `mcp.mjs` path as its only argument.
 
 ## Share a tab
 
 On the page you want to share, click **Firefox Tab Bridge** in Firefox’s
 Extensions menu. Pin it to the toolbar to see the **ON** badge. Click again to
-stop sharing that tab. In OpenCode, ask:
+stop sharing that tab. Start a new agent session after adding the server and ask:
 
 > Use the `firefox-tab-bridge` MCP to list my shared Firefox tabs and summarize the
 > page I shared.
+
+If no tabs appear, check that the add-on is loaded and that you clicked it on
+the page you want to share. A connected MCP server does not share tabs by itself.
 
 The MCP can also click, fill ordinary text fields, and navigate within the same
 site. Firefox ends sharing whenever the tab loads a new document, even on the
