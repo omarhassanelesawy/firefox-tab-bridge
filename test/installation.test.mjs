@@ -28,7 +28,7 @@ test("setup is repeatable and repairs only a previously generated launcher", asy
   assert.equal(JSON.parse(await readFile(manifest, "utf8")).path, launcher);
   assert.deepEqual(await readdir(launcherDir), ["native-host"]);
   const installed = await readFile(launcher, "utf8");
-  await assert.rejects(command("doctor"), /Open Firefox and click Firefox Tab Bridge/);
+  await assert.rejects(command("doctor"), /Open Firefox and click Tab Bridge MCP/);
 
   const old = "#!/bin/sh\nexec '/opt/old Node/bin/node' '/old/owner'\\''s bridge/native.mjs' \"$@\"\n";
   await writeFile(launcher, old);

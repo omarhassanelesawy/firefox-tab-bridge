@@ -54,7 +54,7 @@ export async function doctor() {
   console.log("Native host registration matches this installation.");
   const tabs = await callFirefox("list_tabs", {});
   console.log(`Firefox connection OK. Shared tabs: ${tabs.length}`);
-  if (tabs.length === 0) console.log("Click Firefox Tab Bridge on a tab to share it.");
+  if (tabs.length === 0) console.log("Click Tab Bridge MCP on a tab to share it.");
 }
 
 async function readInstalled(path, mode) {

@@ -18,7 +18,7 @@ function connect() {
   port.onDisconnect.addListener(() => {
     bridge = undefined;
     for (const tabId of sharedTabs.keys()) void release(tabId);
-    console.warn("Firefox Tab Bridge disconnected", port.error?.message ?? "");
+    console.warn("Tab Bridge MCP disconnected", port.error?.message ?? "");
   });
   port.onMessage.addListener(async ({ id, method, args }) => {
     try {
@@ -51,11 +51,11 @@ browser.tabs.onUpdated.addListener((tabId, changes) => {
 
 async function getSharedTab(tabId) {
   const origin = sharedTabs.get(tabId);
-  if (!origin) throw new Error("Click Firefox Tab Bridge on this tab to share it.");
+  if (!origin) throw new Error("Click Tab Bridge MCP on this tab to share it.");
   const tab = await browser.tabs.get(tabId);
   if (!tab.url || new URL(tab.url).origin !== origin || tab.incognito) {
     await release(tabId);
-    throw new Error("The page changed. Click Firefox Tab Bridge to share it again.");
+    throw new Error("The page changed. Click Tab Bridge MCP to share it again.");
   }
   return { id: tab.id, title: tab.title, origin };
 }

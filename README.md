@@ -149,9 +149,10 @@ as the command, and the absolute `mcp.mjs` path as its only argument.
 
 ## Share a tab
 
-On the page you want to share, click **Firefox Tab Bridge** in Firefox’s
-Extensions menu. Pin it to the toolbar to see the **ON** badge. Click again to
-stop sharing that tab. Start a new agent session after adding the server and ask:
+On the page you want to share, click **Tab Bridge MCP** in Firefox’s Extensions
+menu (named **Firefox Tab Bridge** in the npm `0.1.0` add-on). Pin it to the
+toolbar to see the **ON** badge. Click again to stop sharing that tab. Start a
+new agent session after adding the server and ask:
 
 > Use the `firefox-tab-bridge` MCP to list my shared Firefox tabs and summarize the
 > page I shared.

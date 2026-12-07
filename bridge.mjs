@@ -117,7 +117,7 @@ export async function callFirefox(method, args) {
     await checkSocket();
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
-    throw new Error("Open Firefox and click Firefox Tab Bridge on the tab you want to share.");
+    throw new Error("Open Firefox and click Tab Bridge MCP on the tab you want to share.");
   }
   return new Promise((resolve, reject) => {
     const socket = net.createConnection(socketPath);
