@@ -6,10 +6,22 @@ login. No second browser or desktop automation server is needed.
 
 ## Install
 
-Requirements: Firefox 128+, Node.js 22+, and macOS or Linux. The end-to-end
-workflow has been tested on macOS. The add-on is currently unsigned.
+Requirements: desktop Firefox 128+, Node.js 22+, and macOS or Linux. The
+end-to-end workflow has been tested on macOS. Windows is not supported yet.
 
-Clone the repository and register the Firefox native host:
+Install from the [public npm registry](https://www.npmjs.com/package/firefox-tab-bridge)
+into a directory you plan to keep:
+
+```sh
+mkdir -p "$HOME/firefox-tab-bridge"
+cd "$HOME/firefox-tab-bridge"
+npm install firefox-tab-bridge
+cd node_modules/firefox-tab-bridge
+node setup.mjs
+```
+
+<details>
+<summary>Install from source instead</summary>
 
 ```sh
 git clone https://github.com/omarhassanelesawy/firefox-tab-bridge.git
@@ -18,10 +30,21 @@ npm ci
 node setup.mjs
 ```
 
+</details>
+
+In either case, `setup.mjs` registers the native host using the current
+installation's absolute path. Keep the installation in place. If setup reports
+`Existing file differs`, an earlier registration may still point to a
+different installation. Use the existing installation if it still works.
+
+### Load the Firefox add-on
+
 In your existing Firefox window, open `about:debugging#/runtime/this-firefox`,
 select **Load Temporary Add-on**, and choose `extension/manifest.json` from the
-checkout. Firefox removes temporary add-ons when it quits; reload this one
-after restarting Firefox. Keep the checkout in place after setup.
+package directory (for the npm install above, that's
+`~/firefox-tab-bridge/node_modules/firefox-tab-bridge/extension/manifest.json`).
+The add-on is unsigned, so Firefox removes it when it quits. Reload it after
+restarting Firefox.
 
 ## Connect your AI agent
 
@@ -38,7 +61,7 @@ account as Firefox. This bridge uses local stdio; cloud-hosted agents cannot use
 it directly.
 
 For the CLI examples below, set these variables in the same terminal, from the
-checkout directory:
+directory containing `setup.mjs`:
 
 ```sh
 NODE_BIN="$(node -p 'process.execPath')"
