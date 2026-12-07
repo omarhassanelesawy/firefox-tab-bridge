@@ -1,0 +1,48 @@
+bridge.mjs
+  s_41542dbac151e9::t_0659d0516c271a 120
+  s_41542dbac151e9::t_6db1357725165f 117-119
+  s_41542dbac151e9::t_2d65f61bda8fe0 121-123
+setup.mjs
+  s_41542dbac151e9::t_0659d0516c271a 29
+  s_41542dbac151e9::t_3014a1cf1bdcd5 26-28
+  s_41542dbac151e9::t_4365d8aa462445 30-32
+.gitignore
+  s_41542dbac151e9::t_0659d0516c271a 2-5
+  s_41542dbac151e9::t_9efacf3054986b 1
+README.md
+  s_41542dbac151e9::t_0659d0516c271a 1-54
+extension/manifest.json
+  s_41542dbac151e9::t_0659d0516c271a 3-15
+  s_41542dbac151e9::t_f59910a4cd9e17 1-2
+  s_41542dbac151e9::t_c3912a22263146 16-17
+extension/background.js
+  s_41542dbac151e9::t_0659d0516c271a 21-58
+  s_41542dbac151e9::t_4c9e43fb17229a 18-20
+  s_41542dbac151e9::t_e2e37267517ef1 59-61
+package.json
+  s_41542dbac151e9::t_0659d0516c271a 2-10
+  s_41542dbac151e9::t_4b99bdac8bc884 1
+  s_41542dbac151e9::t_36e8ce0585c299 11-13
+mcp.mjs
+  s_41542dbac151e9::t_0659d0516c271a 39
+  s_41542dbac151e9::t_aca0aa20da6e7a 36-38
+  s_41542dbac151e9::t_54a918f197c94b 40-42
+package-lock.json
+  s_41542dbac151e9::t_594989e9021c0d 1-1231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "640fe0b03fbb05f13fda5f06a1ccc945a528139e",
+  "prompts": {},
+  "sessions": {
+    "s_41542dbac151e9": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dae65601fffeyJq7ckcUI4i3V5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "omarhassanelesawy <omarhassanelesawy@gmail.com>"
+    }
+  }
+}
