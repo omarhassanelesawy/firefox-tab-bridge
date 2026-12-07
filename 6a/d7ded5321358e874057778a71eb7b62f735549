@@ -1,0 +1,29 @@
+bridge.mjs
+  s_41542dbac151e9::t_cd114c50874d07 120
+installation.mjs
+  s_41542dbac151e9::t_cd114c50874d07 57
+extension/background.js
+  s_41542dbac151e9::t_cd114c50874d07 21,54,58
+extension/manifest.json
+  s_41542dbac151e9::t_cd114c50874d07 3,15
+test/installation.test.mjs
+  s_41542dbac151e9::t_cd114c50874d07 31
+README.md
+  s_41542dbac151e9::t_cd114c50874d07 152-155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6ad7ded5321358e874057778a71eb7b62f735549",
+  "prompts": {},
+  "sessions": {
+    "s_41542dbac151e9": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dae65601fffeyJq7ckcUI4i3V5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "omarhassanelesawy <omarhassanelesawy@gmail.com>"
+    }
+  }
+}
