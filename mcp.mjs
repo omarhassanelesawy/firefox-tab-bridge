@@ -36,7 +36,7 @@ const tools = [
 ];
 
 const server = new Server(
-  { name: "Firefox Tab Bridge", version: "0.1.0" },
+  { name: "Firefox Tab Bridge", version: "0.2.0" },
   {
     capabilities: { tools: {} },
     instructions: "Work only in the Firefox tabs the user shares. Read a fresh snapshot before acting. " +

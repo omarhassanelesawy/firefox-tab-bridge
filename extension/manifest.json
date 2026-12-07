@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Firefox Tab Bridge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Share selected tabs in your existing Firefox session with a local MCP client.",
   "browser_specific_settings": {
     "gecko": {
       "id": "opencode-firefox-session@localhost",
-      "strict_min_version": "128.0",
-      "data_collection_permissions": { "required": ["none"] }
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["browsingActivity", "websiteContent"] }
     }
   },
   "permissions": ["activeTab", "scripting", "nativeMessaging"],

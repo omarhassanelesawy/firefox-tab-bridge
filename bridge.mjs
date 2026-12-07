@@ -11,15 +11,15 @@ const directory = process.env.OPENCODE_FIREFOX_BRIDGE_DIR ?? join(homedir(), ".o
 const socketPath = join(directory, "bridge.sock");
 const littleEndian = endianness() === "LE";
 
-async function checkDirectory() {
-  const stats = await lstat(directory);
+export async function checkPrivateDirectory(path = directory) {
+  const stats = await lstat(path);
   if (!stats.isDirectory() || stats.uid !== process.getuid() || (stats.mode & 0o077) !== 0) {
-    throw new Error(`Firefox bridge directory must be owned by you and private: ${directory}`);
+    throw new Error(`Firefox bridge directory must be owned by you and private: ${path}`);
   }
 }
 
 async function checkSocket() {
-  await checkDirectory();
+  await checkPrivateDirectory();
   const stats = await lstat(socketPath);
   if (!stats.isSocket() || stats.uid !== process.getuid()) {
     throw new Error("Firefox bridge path is not your local socket.");
@@ -57,7 +57,7 @@ export async function runNativeHost() {
   if (process.argv[3] !== extensionId) throw new Error("Unexpected Firefox extension ID.");
   process.umask(0o077);
   await mkdir(directory, { mode: 0o700, recursive: true });
-  await checkDirectory();
+  await checkPrivateDirectory();
   const requests = new Map();
   const sockets = new Set();
   const server = net.createServer((socket) => {

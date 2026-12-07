@@ -6,8 +6,9 @@ login. No second browser or desktop automation server is needed.
 
 ## Install
 
-Requirements: desktop Firefox 128+, Node.js 22+, and macOS or Linux. The
+Requirements: desktop Firefox 140+, Node.js 22+, and macOS or Linux. The
 end-to-end workflow has been tested on macOS. Windows is not supported yet.
+The published npm `0.1.0` add-on also works on Firefox 128–139.
 
 Install from the [public npm registry](https://www.npmjs.com/package/firefox-tab-bridge)
 into a directory you plan to keep:
@@ -29,6 +30,11 @@ cd firefox-tab-bridge
 npm ci
 node setup.mjs
 ```
+
+The source checkout also includes `node cli.mjs doctor`, which checks the
+native host registration and connection to Firefox. To move an existing
+registration to this checkout, run `node cli.mjs setup --repair`, then update the
+MCP client to use the new path printed by setup.
 
 </details>
 
@@ -164,7 +170,8 @@ Firefox directly for passwords and other sign-in steps.
 The add-on uses Firefox Native Messaging to reach a local host. The MCP server
 connects to that host through a user-private Unix socket, with no network listener.
 Shared page content is available to your MCP client and may be sent to its model
-provider. Share only pages you intend the client to read.
+provider. See the [privacy policy](PRIVACY.md) for exactly what is shared and how
+to stop sharing.
 
 ## License
 
