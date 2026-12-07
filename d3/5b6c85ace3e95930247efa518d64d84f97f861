@@ -1,0 +1,21 @@
+README.md
+  s_41542dbac151e9::t_8dcca8c469c5dc 9-10,12-24,33-41,44-47,64
+package.json
+  s_41542dbac151e9::t_dc50f9d2652fbf 6-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d35b6c85ace3e95930247efa518d64d84f97f861",
+  "prompts": {},
+  "sessions": {
+    "s_41542dbac151e9": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dae65601fffeyJq7ckcUI4i3V5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "omarhassanelesawy <omarhassanelesawy@gmail.com>"
+    }
+  }
+}
