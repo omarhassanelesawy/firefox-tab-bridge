@@ -1,0 +1,14 @@
+{
+  "name": "firefox-tab-bridge",
+  "version": "0.1.0",
+  "description": "A local MCP bridge for explicitly shared tabs in an existing Firefox session.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}
