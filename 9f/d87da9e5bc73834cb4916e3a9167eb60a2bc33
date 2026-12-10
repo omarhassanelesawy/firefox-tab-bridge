@@ -1,0 +1,64 @@
+mcp.mjs
+  s_64256faa043300::t_cec9e06ccca244 60-64
+  s_64256faa043300::t_99e99d6984e48d 4,11,18,28-30,35,41-50,53-59,65-72,91,93,95,98-99,104-105
+  s_64256faa043300::t_ea364282800f42 6,75
+  s_64256faa043300::t_9f9b5371b50585 27
+  s_64256faa043300::t_fc2b5eac97c0b2 73
+test/mcp.test.mjs
+  s_64256faa043300::t_225d0f1f4569de 1-78
+bridge.mjs
+  s_64256faa043300::t_99e99d6984e48d 115,123
+extension/tab.js
+  s_64256faa043300::t_cec9e06ccca244 62,66,77,93-94,103,106,109
+  s_64256faa043300::t_ea364282800f42 16-17,78
+  s_64256faa043300::t_41de7da92d332e 6-11,14,22-29,36-39,53-56,63-64,67-72,75-76,79,84-87,89,91,95-99,101,108,113-114,116-117,119-124,158
+  s_64256faa043300::t_37be4fa4e8df19 40-52,80-81,83,100
+  s_64256faa043300::t_69915f492cf14f 57-61,65,88,90,92,115,118
+  s_64256faa043300::t_6dcd96a7af962f 125-126
+  s_64256faa043300::t_4f56d9cf33b74e 147,151-152
+test/tab.firefox.test.mjs
+  s_64256faa043300::t_c7b91f96956849 1-57,59-172,175
+  s_64256faa043300::t_ea364282800f42 58
+  s_64256faa043300::t_05c4a82ebd7ca4 173-174
+package.json
+  s_64256faa043300::t_ea364282800f42 3
+.github/workflows/check.yml
+  s_64256faa043300::t_ea364282800f42 23-24
+extension/manifest.json
+  s_64256faa043300::t_ea364282800f42 4
+RELEASING.md
+  s_64256faa043300::t_0a8a32c356c512 1-69
+README.md
+  s_64256faa043300::t_0a8a32c356c512 170-188,198-200
+  s_d73012f0826fb2::t_2c1c25f353682d 167-168
+  s_64256faa043300::t_5da10a21457beb 169
+PRIVACY.md
+  s_64256faa043300::t_37be4fa4e8df19 7-8
+  s_64256faa043300::t_0b278990c05e03 9
+package-lock.json
+  s_64256faa043300::t_4f4c1aac72c37a 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9fd87da9e5bc73834cb4916e3a9167eb60a2bc33",
+  "prompts": {},
+  "sessions": {
+    "s_64256faa043300": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da0ede47cffeReoTWA40tY6xXc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "omarhassanelesawy <omarhassanelesawy@gmail.com>"
+    },
+    "s_d73012f0826fb2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_daa16001affeZAekPP3ew10Zor",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "omarhassanelesawy <omarhassanelesawy@gmail.com>"
+    }
+  }
+}
