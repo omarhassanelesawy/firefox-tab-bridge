@@ -163,8 +163,10 @@ the page you want to share. A connected MCP server does not share tabs by itself
 The MCP can also click, fill ordinary text fields, and navigate within the same
 site. Firefox ends sharing whenever the tab loads a new document, even on the
 same site; click the add-on again to share the new page. Unshared tabs, private
-windows, Firefox internal pages, and embedded frames are out of scope. Use
-Firefox directly for file selection, passwords, and other sign-in steps.
+windows, Firefox internal pages, and cross-origin frames are out of scope.
+Snapshots include visible same-origin frames, and their control IDs work with
+the same click and fill tools. Use Firefox directly for file selection,
+passwords, and other sign-in steps.
 
 ### Find and use page controls
 

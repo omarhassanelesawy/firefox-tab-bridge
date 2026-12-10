@@ -40,7 +40,7 @@ browser.action.onClicked.addListener(async (tab) => {
     return;
   }
   connect();
-  sharedTabs.set(tab.id, new URL(tab.url).origin);
+  sharedTabs.set(tab.id, { origin: new URL(tab.url).origin, targets: new Map() });
   await setBadge(tab.id, true);
 });
 
@@ -50,23 +50,63 @@ browser.tabs.onUpdated.addListener((tabId, changes) => {
 });
 
 async function getSharedTab(tabId) {
-  const origin = sharedTabs.get(tabId);
-  if (!origin) throw new Error("Click Tab Bridge MCP on this tab to share it.");
+  const share = sharedTabs.get(tabId);
+  if (!share) throw new Error("Click Tab Bridge MCP on this tab to share it.");
   const tab = await browser.tabs.get(tabId);
-  if (!tab.url || new URL(tab.url).origin !== origin || tab.incognito) {
+  ensureShared(tabId, share);
+  if (!tab.url || new URL(tab.url).origin !== share.origin || tab.incognito) {
     await release(tabId);
     throw new Error("The page changed. Click Tab Bridge MCP to share it again.");
   }
-  return { id: tab.id, title: tab.title, origin };
+  return { tab: { id: tab.id, title: tab.title, origin: share.origin }, share };
+}
+
+function ensureShared(tabId, share) {
+  if (sharedTabs.get(tabId) !== share) throw new Error("The tab is no longer shared.");
+}
+
+async function snapshot(tab, share, args) {
+  // Each snapshot owns its routing table, so a newer snapshot invalidates old IDs.
+  const targets = new Map();
+  share.targets = targets;
+  const injected = await browser.scripting.executeScript({
+    target: { tabId: tab.id, allFrames: true },
+    files: ["tab.js"],
+  });
+  ensureShared(tab.id, share);
+  const results = await Promise.all(injected.map(async ({ frameId }) => {
+    try {
+      const page = await browser.tabs.sendMessage(
+        tab.id, { method: "snapshot", args, origin: tab.origin }, { frameId },
+      );
+      return page && { frameId, page };
+    } catch (error) {
+      if (frameId === 0) throw error;
+      // An embedded document can go away while the rest of the tab stays put.
+      return null;
+    }
+  }));
+  ensureShared(tab.id, share);
+  if (share.targets !== targets) throw new Error("A newer snapshot replaced this one.");
+  const pages = results.filter(Boolean);
+  const top = pages.find(({ frameId }) => frameId === 0);
+  if (!top) throw new Error("Could not read the shared page.");
+  for (const { frameId, page } of pages) {
+    for (const { id } of page.elements) targets.set(id, frameId);
+  }
+  const frames = pages.filter(({ frameId }) => frameId !== 0)
+    .map(({ frameId, page }) => ({ frameId, ...page }));
+  return { ...top.page, ...(frames.length ? { frames } : {}) };
 }
 
 async function handle(method, args) {
   if (method === "list_tabs") {
     const tabs = await Promise.allSettled([...sharedTabs.keys()].map(getSharedTab));
-    return tabs.filter((tab) => tab.status === "fulfilled").map((tab) => tab.value);
+    return tabs.filter((tab) => tab.status === "fulfilled").map((tab) => tab.value.tab);
   }
 
-  const tab = await getSharedTab(args.tab_id);
+  const { tab, share } = await getSharedTab(args.tab_id);
+  if (method === "snapshot") return snapshot(tab, share, args);
   if (method === "navigate") {
     const url = new URL(args.url, tab.origin);
     if (url.origin !== tab.origin || url.username || url.password || !/^https?:$/.test(url.protocol)) {
@@ -76,10 +116,14 @@ async function handle(method, args) {
     return { navigating: true, note: "If Firefox loads a new document, share the tab again to continue." };
   }
 
-  await browser.scripting.executeScript({
-    target: { tabId: tab.id },
-    files: ["tab.js"],
-  });
-  if (sharedTabs.get(tab.id) !== tab.origin) throw new Error("The tab is no longer shared.");
-  return browser.tabs.sendMessage(tab.id, { method, args, origin: tab.origin }, { frameId: 0 });
+  const frameId = share.targets.get(args.element_id);
+  if (frameId === undefined) throw new Error("Take a fresh snapshot before acting.");
+  try {
+    return await browser.tabs.sendMessage(tab.id, { method, args, origin: tab.origin }, { frameId });
+  } catch (error) {
+    if (/receiving end does not exist/i.test(error.message)) {
+      throw new Error("The document changed. Take a fresh snapshot.");
+    }
+    throw error;
+  }
 }

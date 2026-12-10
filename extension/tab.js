@@ -33,6 +33,18 @@
     return element.getClientRects().length > 0 && getComputedStyle(element).visibility === "visible";
   }
 
+  function visibleSharedDocument(origin) {
+    try {
+      for (let frame = window; frame !== window.top; frame = frame.parent) {
+        if (frame.location.origin !== origin || !frame.frameElement ||
+            !visible(frame.frameElement)) return false;
+      }
+      return window.top.location.origin === origin;
+    } catch {
+      return false;
+    }
+  }
+
   function disabled(element) {
     return element.matches(":disabled") || Boolean(element.closest("[aria-disabled=true],[inert]"));
   }
@@ -141,8 +153,8 @@
   }
 
   browser.runtime.onMessage.addListener(({ method, args, origin }, sender) => {
-    if (sender.id !== browser.runtime.id || location.origin !== origin) {
-      return Promise.reject(new Error("The shared site changed."));
+    if (sender.id !== browser.runtime.id || !visibleSharedDocument(origin)) {
+      return Promise.reject(new Error("The shared document is no longer accessible."));
     }
     if (method === "snapshot") return Promise.resolve(snapshot(args));
 

@@ -3,6 +3,11 @@
   "name": "Tab Bridge MCP",
   "version": "0.3.0",
   "description": "Share selected tabs in your existing Firefox session with a local MCP client.",
+  "icons": {
+    "32": "icon.svg",
+    "64": "icon.svg",
+    "128": "icon.svg"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "opencode-firefox-session@localhost",
@@ -12,6 +17,12 @@
   },
   "permissions": ["activeTab", "scripting", "nativeMessaging"],
   "incognito": "not_allowed",
-  "action": { "default_title": "Tab Bridge MCP: toggle sharing" },
+  "action": {
+    "default_title": "Tab Bridge MCP: toggle sharing",
+    "default_icon": {
+      "16": "icon.svg",
+      "32": "icon.svg"
+    }
+  },
   "background": { "scripts": ["background.js"] }
 }

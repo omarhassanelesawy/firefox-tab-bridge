@@ -2,7 +2,8 @@
 
 Firefox Tab Bridge lets an AI agent interact with a Firefox tab after you click
 the add-on on that tab. Sharing gives the local bridge access to the tab's
-title and site origin, visible page text, and labels and state of page controls.
+title and site origin, visible page text, and labels and state of page controls,
+including those in visible frames from the same origin.
 The agent can ask the bridge to click a control, fill an ordinary text field,
 choose an option from a native single-select menu, or navigate within the
 shared site. The add-on does not request access to Firefox's cookie store,

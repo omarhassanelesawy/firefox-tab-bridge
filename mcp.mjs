@@ -24,7 +24,7 @@ function tool(method, description, properties, readOnlyHint = false, optional = 
 
 const tools = [
   tool("list_tabs", "List tabs you explicitly shared from your existing Firefox session.", {}, true),
-  tool("snapshot", "Read text and controls in a shared Firefox tab. Optionally filter controls by label to find a target beyond the snapshot limit.", {
+  tool("snapshot", "Read text and controls in a shared Firefox tab, including visible same-origin frames. Optionally filter controls by label to find a target beyond the snapshot limit.", {
     tab_id,
     control_label: { type: "string", minLength: 1, maxLength: 160, description: "Case-insensitive label substring. Page text is unchanged." },
   }, true, ["control_label"]),
