@@ -1,0 +1,54 @@
+README.md
+  s_d73012f0826fb2::t_2c1c25f353682d 166
+  s_d73012f0826fb2::t_cf17185bedd2ed 167-169
+extension/tab.js
+  s_d73012f0826fb2::t_2c1c25f353682d 36-47,156-157
+extension/icon.svg
+  s_64256faa043300::t_393dad9c4aa90d 1-9
+PRIVACY.md
+  s_d73012f0826fb2::t_2c1c25f353682d 5-6
+extension/background.js
+  s_64256faa043300::t_99e99d6984e48d 68,80,109
+  s_d73012f0826fb2::t_2c1c25f353682d 43,53-54,56-57,61-67,69-79,81-99,105,108,119-128
+test/frames.test.mjs
+  s_d73012f0826fb2::t_9309642b416ce2 1-70
+extension/manifest.json
+  s_64256faa043300::t_393dad9c4aa90d 6-10,20-26
+CUSTOMER-FEEDBACK.md
+  s_cc5188f9eaa629::t_717234943db21f 1-2,5-50
+  s_cc5188f9eaa629::t_5ce9dd6b00c4dc 3-4
+mcp.mjs
+  s_64256faa043300::t_3a9609f42f5164 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3b335e0cf23fa9dc5bcdd3f08dc95bfb5e308d76",
+  "prompts": {},
+  "sessions": {
+    "s_64256faa043300": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da0ede47cffeReoTWA40tY6xXc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "omarhassanelesawy <omarhassanelesawy@gmail.com>"
+    },
+    "s_cc5188f9eaa629": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da0f6b140ffe6WpZQ34g9jVm8T",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "omarhassanelesawy <omarhassanelesawy@gmail.com>"
+    },
+    "s_d73012f0826fb2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_daa16001affeZAekPP3ew10Zor",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "omarhassanelesawy <omarhassanelesawy@gmail.com>"
+    }
+  }
+}
