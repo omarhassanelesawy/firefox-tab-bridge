@@ -112,7 +112,7 @@ export async function runNativeHost() {
   });
 }
 
-export async function callFirefox(method, args) {
+export async function callFirefox(method, args, { signal } = {}) {
   try {
     await checkSocket();
   } catch (error) {
@@ -120,7 +120,7 @@ export async function callFirefox(method, args) {
     throw new Error("Open Firefox and click Tab Bridge MCP on the tab you want to share.");
   }
   return new Promise((resolve, reject) => {
-    const socket = net.createConnection(socketPath);
+    const socket = net.createConnection({ path: socketPath, signal });
     socket.setTimeout(18000, () => socket.destroy(new Error("Firefox did not respond.")));
     socket.on("error", reject);
     socket.on("close", () => reject(new Error("The Firefox connection closed before responding.")));

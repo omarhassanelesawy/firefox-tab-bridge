@@ -164,7 +164,28 @@ The MCP can also click, fill ordinary text fields, and navigate within the same
 site. Firefox ends sharing whenever the tab loads a new document, even on the
 same site; click the add-on again to share the new page. Unshared tabs, private
 windows, Firefox internal pages, and embedded frames are out of scope. Use
-Firefox directly for passwords and other sign-in steps.
+Firefox directly for file selection, passwords, and other sign-in steps.
+
+### Find and use page controls
+
+- `browser_snapshot` lists rendered controls, including common menu and tree
+  items and custom pointer-styled navigation rows. A row can have an ID even
+  when it is below the fold in a scrollable sidebar. Page text may include
+  headings or labels that have no action. If a control is missing and
+  `elementsTruncated` is true, take another snapshot with `control_label`
+  (a case-insensitive substring) and use the new ID.
+- `browser_click` confirms that the click was dispatched. After switching tabs
+  in a page or paginating a table, the new page number or empty-state message
+  can appear before the rows update. Use `browser_wait_for_text` with
+  `state: "present"` or `"absent"` and text that identifies a row or a loading
+  indicator. It checks snapshot text and returns a fresh snapshot when the
+  condition matches, or reports a timeout (4 seconds by default). When waiting
+  for a loading indicator to disappear, first verify that it appeared. An
+  absence check cannot confirm missing text if the snapshot text was truncated.
+- For a native single-select menu, use `browser_select` with the control ID and
+  an `option_index` from that snapshot. If `optionsTruncated` is true, filter the
+  snapshot to that control to give it the full option budget. For a custom
+  combobox, click it, take a fresh snapshot, and click the rendered option.
 
 ## How it connects
 
@@ -173,6 +194,9 @@ connects to that host through a user-private Unix socket, with no network listen
 Shared page content is available to your MCP client and may be sent to its model
 provider. See the [privacy policy](PRIVACY.md) for exactly what is shared and how
 to stop sharing.
+
+See [Releasing Firefox Tab Bridge](RELEASING.md) for the npm, Firefox Add-ons, and
+GitHub release checklist.
 
 ## License
 

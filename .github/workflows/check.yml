@@ -20,3 +20,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+        env:
+          FIREFOX_BIN: ${{ matrix.os == 'ubuntu-latest' && 'firefox' || '' }}
