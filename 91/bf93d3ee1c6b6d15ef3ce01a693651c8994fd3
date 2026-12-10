@@ -1,0 +1,21 @@
+RELEASING.md
+  s_64256faa043300::t_1aca3decbc9fbe 49-50,57
+test/tab.firefox.test.mjs
+  s_64256faa043300::t_1aca3decbc9fbe 4,57-64,78,112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "91bf93d3ee1c6b6d15ef3ce01a693651c8994fd3",
+  "prompts": {},
+  "sessions": {
+    "s_64256faa043300": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da0ede47cffeReoTWA40tY6xXc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "omarhassanelesawy <omarhassanelesawy@gmail.com>"
+    }
+  }
+}
