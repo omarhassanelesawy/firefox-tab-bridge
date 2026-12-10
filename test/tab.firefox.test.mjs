@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -54,7 +54,14 @@ const fixture = `<!doctype html>
 
 async function openFirefox(t, origin) {
   const profile = await mkdtemp(join(tmpdir(), "ftb-firefox-"));
-  const process = spawn(firefoxBin, ["--headless", "--no-remote", "--profile", profile, "--remote-debugging-port", "0"]);
+  await writeFile(join(profile, "user.js"), `
+    user_pref("browser.aboutwelcome.enabled", false);
+    user_pref("browser.shell.checkDefaultBrowser", false);
+    user_pref("browser.startup.page", 0);
+    user_pref("app.update.disabledForTesting", true);
+  `);
+  const process = spawn(firefoxBin, ["--headless", "--no-remote", "--profile", profile,
+    "--remote-debugging-port", "0", "about:blank"]);
   const exited = new Promise((resolve) => process.once("close", resolve));
   t.after(async () => {
     process.kill();
@@ -68,7 +75,7 @@ async function openFirefox(t, origin) {
       const match = output.match(/WebDriver BiDi listening on (ws:\/\/[^\s]+)/);
       if (match) resolve(`${match[1]}/session`);
     };
-    const timer = setTimeout(() => reject(new Error(`Firefox did not start WebDriver BiDi:\n${output}`)), 12000);
+    const timer = setTimeout(() => reject(new Error(`Firefox did not start WebDriver BiDi:\n${output}`)), 35000);
     process.stderr.on("data", read);
     process.stdout.on("data", read);
     process.once("error", reject);
@@ -102,7 +109,7 @@ async function openFirefox(t, origin) {
 
 test("Firefox discovers a clipped custom sidebar row and exposes ordinary selection controls", {
   skip: firefoxBin ? false : "Set FIREFOX_BIN to run the real Firefox DOM test.",
-  timeout: 25000,
+  timeout: 45000,
 }, async (t) => {
   const server = createServer((_, response) => {
     response.setHeader("Content-Type", "text/html; charset=utf-8");

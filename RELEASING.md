@@ -46,14 +46,15 @@ distribution channel is adopted, add it to this table and the checks below.
    Find any existing submission by add-on ID and upload a new version there.
    If this is the first submission, choose whether it is listed on AMO or
    self-distributed as a signed XPI. Provide the privacy policy, describe the
-   native host setup required for review, and supply source if requested.
+   native host setup required for review, and supply source if requested. The
+   bridge is for desktop Firefox on macOS and Linux.
    Record the review status and verify installation once approved. An unsigned
    build ZIP is for review or temporary testing, not a permanent Firefox install.
 3. Publish the tested npm tarball using a maintainer account with access to the
    package. Confirm the target is the public npm registry. For a stable release:
 
    ```sh
-   npm publish "$RELEASE_DIR/firefox-tab-bridge-<version>.tgz" --access public
+   npm publish "$RELEASE_DIR/firefox-tab-bridge-<version>.tgz" --access public --registry=https://registry.npmjs.org/
    npm view firefox-tab-bridge version dist-tags --registry=https://registry.npmjs.org/
    ```
 
