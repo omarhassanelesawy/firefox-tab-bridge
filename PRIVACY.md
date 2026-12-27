@@ -9,6 +9,12 @@ choose an option from a native single-select menu, or navigate within the
 shared site. The add-on does not request access to Firefox's cookie store,
 history, or password manager.
 
+Automatic sharing is optional. Enabling it grants the extension Firefox host
+access for HTTP and HTTPS sites. The bridge uses that access to share only tabs
+it opens from links in an already shared tab that load the original destination.
+Other tabs and tabs that land at a different URL remain unshared. Turning off
+the option revokes this permission and ends automatic tab shares.
+
 The add-on sends this data to the local native host using Firefox Native
 Messaging. The host relays it through a private local socket to the MCP client
 you configured. Firefox Tab Bridge has no telemetry or remote server and does

@@ -168,6 +168,20 @@ Snapshots include visible same-origin frames, and their control IDs work with
 the same click and fill tools. Use Firefox directly for file selection,
 passwords, and other sign-in steps.
 
+### Automatically share related links
+
+In Firefox’s Add-ons Manager, open **Tab Bridge MCP → Preferences** and enable
+automatic sharing. Firefox asks for optional access to HTTP and HTTPS sites.
+The agent can then use `browser_open_links` with up to five link IDs marked
+`openable` in the latest snapshot. The links open in background tabs in the
+source tab’s window and container, and the source stays open and shared.
+
+This applies to both same-site and cross-site links. A new tab that lands at a
+different URL remains unshared, as do tabs opened by you or by a website.
+Loading another document ends sharing as before. Turn off automatic sharing in
+Preferences to revoke the optional permission and stop sharing automatically
+shared tabs.
+
 ### Find and use page controls
 
 - `browser_snapshot` lists rendered controls, including common menu and tree

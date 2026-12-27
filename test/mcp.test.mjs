@@ -72,6 +72,11 @@ test("MCP waits for updated rows, bounds the wait, and forwards control actions"
   assert.deepEqual(requests.at(-1), { method: "snapshot", args: { tab_id: 7, control_label: "Items per page" } });
   await call("select", { element_id: "page-size", option_index: 1 });
   assert.deepEqual(requests.at(-1), { method: "select", args: { tab_id: 7, element_id: "page-size", option_index: 1 } });
+  await call("open_links", { element_ids: ["qa", "feature"] });
+  assert.deepEqual(requests.at(-1), { method: "open_links", args: { tab_id: 7, element_ids: ["qa", "feature"] } });
+  const invalidLinks = await call("open_links", { element_ids: ["qa", 1] });
+  assert.equal(invalidLinks.isError, true);
+  assert.match(resultText(invalidLinks), /element_ids/);
   const invalidOption = await call("select", { element_id: "page-size", option_index: -1 });
   assert.equal(invalidOption.isError, true);
   assert.match(resultText(invalidOption), /option_index/);

@@ -32,6 +32,10 @@ const tools = [
     tab_id,
     url: { type: "string", minLength: 1, maxLength: 2048 },
   }),
+  tool("open_links", "Open links marked openable in a shared tab's latest snapshot in new background tabs. Requires the user's automatic-sharing opt-in. Only tabs that reach the original link destinations are shared. The source tab stays open.", {
+    tab_id,
+    element_ids: { type: "array", minItems: 1, maxItems: 5, uniqueItems: true, items: element_id },
+  }),
   tool("click", "Dispatch a click on a shared control. Success does not mean navigation or data loading has completed. Ask before an irreversible action.", {
     tab_id, element_id,
   }),
@@ -82,6 +86,19 @@ const server = new Server(
 );
 
 server.setRequestHandler(ListToolsRequestSchema, () => ({ tools }));
+
+function validArgument(value, rule) {
+  if (rule.type === "array") {
+    return Array.isArray(value) && value.length >= rule.minItems && value.length <= rule.maxItems &&
+      new Set(value).size === value.length && value.every((item) => validArgument(item, rule.items));
+  }
+  if (rule.type === "integer") {
+    return Number.isSafeInteger(value) && value >= rule.minimum && value <= (rule.maximum ?? Number.MAX_SAFE_INTEGER);
+  }
+  return typeof value === "string" && value.length >= (rule.minLength ?? 0) &&
+    value.length <= (rule.maxLength ?? 256) && (!rule.enum || rule.enum.includes(value));
+}
+
 server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
   const selected = tools.find(({ name }) => name === params.name);
   if (!selected) return failure("Unknown Firefox tool.");
@@ -89,11 +106,7 @@ server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
   for (const [key, rule] of Object.entries(selected.inputSchema.properties)) {
     const value = args[key];
     if (value === undefined && !selected.inputSchema.required.includes(key)) continue;
-    const valid = rule.type === "integer"
-      ? Number.isSafeInteger(value) && value >= rule.minimum && value <= (rule.maximum ?? Number.MAX_SAFE_INTEGER)
-      : typeof value === "string" && value.length >= (rule.minLength ?? 0) &&
-        value.length <= (rule.maxLength ?? 256) && (!rule.enum || rule.enum.includes(value));
-    if (!valid) return failure(`Invalid or missing ${key}.`);
+    if (!validArgument(value, rule)) return failure(`Invalid or missing ${key}.`);
   }
   if (args.control_label !== undefined && !args.control_label.trim()) return failure("Invalid control_label.");
   if (params.name === "browser_wait_for_text" && !args.text.trim()) return failure("Invalid text.");

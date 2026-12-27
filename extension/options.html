@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Bridge MCP settings</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px system-ui; }
+    main { max-width: 42rem; margin: 3rem auto; padding: 0 1rem; }
+    button { font: inherit; }
+  </style>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Tab Bridge MCP settings</h1>
+    <h2>Automatically share agent-opened links</h2>
+    <p>When enabled, the agent can open and share links from a shared tab, including
+      links to other websites, without asking each time. Tabs you open yourself and
+      tabs that land at a different URL are not automatically shared.</p>
+    <p>Firefox requires optional access to all HTTP and HTTPS websites for this
+      feature. Tab Bridge exposes only shared tabs to your MCP client. Turn this
+      setting off to revoke the optional access and stop automatic sharing.</p>
+    <button id="toggle" type="button" disabled>Checking permission…</button>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>

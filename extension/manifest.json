@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab Bridge MCP",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Share selected tabs in your existing Firefox session with a local MCP client.",
   "icons": {
     "32": "icon.svg",
@@ -16,7 +16,9 @@
     }
   },
   "permissions": ["activeTab", "scripting", "nativeMessaging"],
+  "optional_host_permissions": ["*://*/*"],
   "incognito": "not_allowed",
+  "options_ui": { "page": "options.html", "open_in_tab": true },
   "action": {
     "default_title": "Tab Bridge MCP: toggle sharing",
     "default_icon": {

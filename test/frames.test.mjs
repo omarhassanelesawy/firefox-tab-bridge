@@ -25,6 +25,7 @@ test("a shared tab snapshots embedded controls and routes actions to their frame
         postMessage: (message) => { reply = message; },
       }),
     },
+    permissions: { onRemoved: inertEvent },
     scripting: {
       executeScript: async ({ target }) => {
         assert.equal(target.tabId, tab.id);
@@ -67,4 +68,95 @@ test("a shared tab snapshots embedded controls and routes actions to their frame
   assert.match((await call("click", { element_id: "attachment" })).error, /fresh snapshot/);
   await toggleShare(tab);
   assert.match((await call("click", { element_id: "new-attachment" })).error, /share it/);
+});
+
+test("automatically share only bridge-created tabs that reach the selected links", async () => {
+  const source = { id: 7, windowId: 4, url: "https://example.com/story", title: "Story" };
+  const tabs = new Map([[7, source], [8, { ...source, id: 8 }]]);
+  const links = new Map([
+    ["qa", "https://qa.example.com/ticket"],
+    ["feature", "https://example.com/feature"],
+    ["redirect", "https://example.com/redirect"],
+  ]);
+  let allowed = false;
+  let nextTab = 9;
+  let reply, handle, toggle, onUpdated, onPermissionRemoved;
+  const inertEvent = { addListener() {} };
+  const browser = {
+    action: {
+      setBadgeText: async () => {},
+      onClicked: { addListener: (listener) => { toggle = listener; } },
+    },
+    runtime: {
+      connectNative: () => ({
+        onDisconnect: inertEvent,
+        onMessage: { addListener: (listener) => { handle = listener; } },
+        postMessage: (message) => { reply = message; },
+      }),
+    },
+    permissions: {
+      contains: async () => allowed,
+      onRemoved: { addListener: (listener) => { onPermissionRemoved = listener; } },
+    },
+    scripting: { executeScript: async () => [{ frameId: 0 }] },
+    tabs: {
+      onRemoved: inertEvent,
+      onUpdated: { addListener: (listener) => { onUpdated = listener; } },
+      get: async (id) => tabs.get(id),
+      sendMessage: async (id, { method, args, destination }) => {
+        if (method === "snapshot") {
+          if (id === 7) return { elements: [...links.keys()].map((id) => ({ id, openable: true })) };
+          assert.equal(destination, tabs.get(id).url);
+          return { elements: [] };
+        }
+        assert.equal(method, "link_destination");
+        return links.get(args.element_id);
+      },
+      create: async ({ windowId, openerTabId, active, url }) => {
+        assert.equal(windowId, source.windowId);
+        assert.equal(openerTabId, source.id);
+        assert.equal(active, false);
+        assert.equal(url, "about:blank");
+        const tab = { id: nextTab++, windowId, url };
+        tabs.set(tab.id, tab);
+        return tab;
+      },
+      update: async (id, { url }) => {
+        const page = tabs.get(id);
+        // Firefox can finish the initial about:blank load without revealing its URL.
+        onUpdated(id, { status: "complete" }, {});
+        onUpdated(id, { status: "loading" }, {});
+        page.url = url === links.get("redirect") ? "https://login.example.org/" : url;
+        page.status = "complete";
+        onUpdated(id, { status: "complete", url: page.url }, page);
+      },
+    },
+  };
+  runInNewContext(background, { browser, URL, setTimeout, clearTimeout });
+  await toggle(source);
+  async function call(method, args = {}) {
+    await handle({ id: 1, method, args: { tab_id: 7, ...args } });
+    return JSON.parse(JSON.stringify(reply));
+  }
+
+  await call("snapshot");
+  assert.match((await call("open_links", { element_ids: ["qa"] })).error, /Enable automatic sharing/);
+  assert.equal(tabs.size, 2);
+  allowed = true;
+  assert.match((await call("open_links", { element_ids: ["qa", "stale"] })).error, /fresh snapshot/);
+  assert.equal(tabs.size, 2);
+  const { result } = await call("open_links", { element_ids: ["qa", "feature", "redirect"] });
+  assert.deepEqual(result.tabs, [
+    { tab_id: 9, shared: true }, { tab_id: 10, shared: true }, { tab_id: 11, shared: false },
+  ]);
+  assert.deepEqual((await call("list_tabs")).result.map(({ id }) => id), [7, 9, 10]);
+  assert.deepEqual((await call("snapshot", { tab_id: 9 })).result, { elements: [] });
+  assert.match((await call("snapshot", { tab_id: 11 })).error, /share it/);
+  assert.match((await call("snapshot", { tab_id: 8 })).error, /share it/);
+
+  onUpdated(9, { status: "loading" }, tabs.get(9));
+  assert.match((await call("snapshot", { tab_id: 9 })).error, /share it/);
+  allowed = false;
+  onPermissionRemoved();
+  assert.deepEqual((await call("list_tabs")).result.map(({ id }) => id), [7]);
 });

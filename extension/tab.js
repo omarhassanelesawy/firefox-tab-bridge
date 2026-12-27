@@ -33,13 +33,14 @@
     return element.getClientRects().length > 0 && getComputedStyle(element).visibility === "visible";
   }
 
-  function visibleSharedDocument(origin) {
+  function visibleSharedDocument(origin, destination) {
     try {
       for (let frame = window; frame !== window.top; frame = frame.parent) {
         if (frame.location.origin !== origin || !frame.frameElement ||
             !visible(frame.frameElement)) return false;
       }
-      return window.top.location.origin === origin;
+      return window.top.location.origin === origin &&
+        (!destination || window.top.location.href === destination);
     } catch {
       return false;
     }
@@ -81,6 +82,19 @@
     return { options };
   }
 
+  function linkDestination(element) {
+    if (element.localName !== "a" || !element.hasAttribute("href") ||
+        !element.getAttribute("href").trim() || element.hasAttribute("download")) return null;
+    try {
+      const url = new URL(element.href);
+      if (/^https?:$/.test(url.protocol) && !url.username && !url.password &&
+          url.href.length <= 4096) return url.href;
+    } catch {
+      // An invalid or non-absolute href is not a destination.
+    }
+    return null;
+  }
+
   function snapshot({ control_label } = {}) {
     targets.clear();
     const elements = [];
@@ -99,6 +113,8 @@
       }
       const id = crypto.randomUUID?.() ?? [...crypto.getRandomValues(new Uint32Array(4))].join("-");
       const entry = { id, role, label, disabled: disabled(element) };
+      const href = entry.disabled ? null : linkDestination(element);
+      if (href) entry.openable = true;
       let options;
       if (element instanceof HTMLSelectElement && !element.multiple) {
         options = new Map();
@@ -109,7 +125,7 @@
           options.set(index, { option, label, value: option.value });
         }
       }
-      targets.set(id, { element, label, role, options });
+      targets.set(id, { element, label, role, options, href });
       elements.push(entry);
     }
     const text = (document.body?.innerText ?? "").trim();
@@ -152,8 +168,8 @@
     element.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
-  browser.runtime.onMessage.addListener(({ method, args, origin }, sender) => {
-    if (sender.id !== browser.runtime.id || !visibleSharedDocument(origin)) {
+  browser.runtime.onMessage.addListener(({ method, args, origin, destination }, sender) => {
+    if (sender.id !== browser.runtime.id || !visibleSharedDocument(origin, destination)) {
       return Promise.reject(new Error("The shared document is no longer accessible."));
     }
     if (method === "snapshot") return Promise.resolve(snapshot(args));
@@ -165,6 +181,12 @@
       return Promise.reject(new Error("This element changed. Take a fresh snapshot."));
     }
     try {
+      if (method === "link_destination") {
+        if (!target.href || linkDestination(element) !== target.href) {
+          throw new Error("This link is not openable or its destination changed. Take a fresh snapshot.");
+        }
+        return Promise.resolve(target.href);
+      }
       if (method === "click") element.click();
       else if (method === "fill") fill(element, args.text);
       else if (method === "select") select(target, args.option_index);

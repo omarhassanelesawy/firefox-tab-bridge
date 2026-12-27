@@ -23,6 +23,9 @@ const fixture = `<!doctype html>
   <div role="menuitem" aria-labelledby="reports-label"><span id="reports-label">Reports</span></div>
   <div role="treeitem" aria-disabled="true">Disabled project</div>
   <a href="#projects">Projects</a>
+  <a href="https://example.test/task">Related task</a>
+  <a href="/attachment" download>Download file</a>
+  <a href="mailto:example@example.test">Email</a>
 </nav>
 <main></main>
 <script>
@@ -135,6 +138,13 @@ test("Firefox discovers a clipped custom sidebar row and exposes ordinary select
   assert.equal(matching[0].role, "custom");
   assert.ok(page.elements.some(({ label, role }) => label === "Reports" && role === "menuitem"));
   assert.ok(page.elements.some(({ label, role }) => label === "Projects" && role === "a"));
+  const related = page.elements.find(({ label }) => label === "Related task");
+  assert.equal(related.openable, true);
+  assert.equal(await invoke("link_destination", { element_id: related.id }), "https://example.test/task");
+  assert.ok(!page.elements.find(({ label }) => label === "Download file").openable);
+  assert.ok(!page.elements.find(({ label }) => label === "Email").openable);
+  await evaluate(`document.querySelector('[href="https://example.test/task"]').href = "https://example.test/changed"`);
+  assert.match((await invoke("link_destination", { element_id: related.id })).error, /destination changed/);
   const disabled = page.elements.find(({ role }) => role === "treeitem");
   assert.equal(disabled.disabled, true);
   assert.match((await invoke("click", { element_id: disabled.id })).error, /fresh snapshot/);
