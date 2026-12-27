@@ -1,0 +1,50 @@
+extension/manifest.json
+  s_64256faa043300::t_986fc7649531b0 19,21
+  s_64256faa043300::t_f92117d6c3b978 4
+extension/tab.js
+  s_64256faa043300::t_986fc7649531b0 36,42-43,85-97,116-117,128,171-172,184-189
+extension/options.js
+  s_64256faa043300::t_986fc7649531b0 1-26
+test/tab.firefox.test.mjs
+  s_64256faa043300::t_4985181e2345a1 26-28,141-147
+package.json
+  s_64256faa043300::t_f92117d6c3b978 3
+test/mcp.test.mjs
+  s_64256faa043300::t_4985181e2345a1 75-79
+mcp.mjs
+  s_64256faa043300::t_5f2ca7af06e536 35-38,89-101,109
+extension/options.html
+  s_64256faa043300::t_986fc7649531b0 1-27
+extension/background.js
+  s_64256faa043300::t_5d1a6fd89c3e20 66,68,71-73
+  s_64256faa043300::t_fe4e893df81d68 2,4,22,55-65,75-76,82-84,93-94,99,118,140-165,168-206,213-214,216,226,228
+  s_64256faa043300::t_9d7e3b5fcc9655 28,91,95
+  s_64256faa043300::t_b6139c850dd176 37-41,77-81,166-167
+  s_64256faa043300::t_5f2ca7af06e536 69-70
+  s_64256faa043300::t_4985181e2345a1 74
+  s_64256faa043300::t_0305dc579bc5e4 67
+PRIVACY.md
+  s_64256faa043300::t_5f2ca7af06e536 12-17
+test/frames.test.mjs
+  s_64256faa043300::t_b6139c850dd176 28,72-125,129-161
+  s_64256faa043300::t_0305dc579bc5e4 126-128
+  s_64256faa043300::t_4ad80304f0a69c 162
+README.md
+  s_64256faa043300::t_673e76225b83d3 171-184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b4e3bcedd706b845705a6ae56a211c7187d4fe7",
+  "prompts": {},
+  "sessions": {
+    "s_64256faa043300": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da0ede47cffeReoTWA40tY6xXc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "omarhassanelesawy <omarhassanelesawy@gmail.com>"
+    }
+  }
+}
